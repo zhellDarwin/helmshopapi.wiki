@@ -176,5 +176,8 @@ kubectl  apply -f \<filename>
 
 [Dotnet logging to docker logs](https://stackoverflow.com/questions/49167186/asp-net-core-net-core-console-app-logging-in-docker-container)
 
+---
+
+[Sql DB connect with API](https://www.mssqltips.com/sqlservertip/6775/run-sql-server-on-kubernetes/)
 
 
