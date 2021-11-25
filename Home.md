@@ -26,19 +26,19 @@ Open the command prompt and do the above commands. Change the underlined area in
 
 > kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v0.35.0/deploy/static/provider/cloud/deploy.yaml
 
-![image](https://drive.google.com/uc?export=view&id=1D8q25p3RhAXLH1P29oR8IrQ9CYsD1PCi)
+![image](https://github.com/zhellDarwin/kubewithhelm/blob/master/Images/1.png)
 
 > helm repo add nginx-stable https://helm.nginx.com/stable
 
-![image](https://drive.google.com/uc?export=view&id=1pubBw_eE1tYp1XuZIJxZsNloEZKYGOVk)
+![image](https://github.com/zhellDarwin/kubewithhelm/blob/master/Images/2.png)
 
 > helm repo update
 
-![image](https://drive.google.com/uc?export=view&id=1hkYP2cwcWnNr4zAEpQHgYxuwhKuk-tbN)
+![image](https://github.com/zhellDarwin/kubewithhelm/blob/master/Images/3.png)
 
 > helm install nginx-install-kube nginx-stable/nginx-ingress
 
-![image](https://drive.google.com/uc?export=view&id=1exniB3j9KJB74xZt2V3x5wpyViqDP4-J)
+![image](https://github.com/zhellDarwin/kubewithhelm/blob/master/Images/4.png)
 
 I already installed it so it shows an error.
 
@@ -54,7 +54,7 @@ Do the following command.
 
 > helm install \<some name for your api> .  (dot is important)
 
-![image](https://drive.google.com/uc?export=view&id=1Bogt2sNhsq53LPp8g4EFleF6xY1ct-wq)
+![image](https://github.com/zhellDarwin/kubewithhelm/blob/master/Images/5.png)
 
 - If you want to create under your custom name space.
 
@@ -68,7 +68,7 @@ Do the following command.
 
 > helm ls 
 
-![image](https://drive.google.com/uc?export=view&id=1LbRHH9TuVHtm7pKArFQVdDLvoHkrw2sq)
+![image](https://github.com/zhellDarwin/kubewithhelm/blob/master/Images/6.png)
 
 
 - To get the ingress ip of the installed chart. 
@@ -77,7 +77,7 @@ Do the following command.
 
 Or go to the `services and ingress` in your kubernetes service and find your `external ip`.
 
-![image](https://drive.google.com/uc?export=view&id=1H2D2hU6i05k0A6I7rebxQZ8-MWN29Amh)
+![image](https://github.com/zhellDarwin/kubewithhelm/blob/master/Images/7.png)
 
 `ingress-nginx-controller` external ip is our application ip.
 
@@ -94,7 +94,7 @@ Or go to the `services and ingress` in your kubernetes service and find your `ex
 > helm install  cert-manager jetstack/cert-manager   --namespace cert-manager \
   --create-namespace   --version v1.3.1   --set installCRDs=true
 
-![image](https://drive.google.com/uc?export=view&id=1fZ-8bYysvepoW9gCJOAWqQrNP-VhJKik)
+![image](https://github.com/zhellDarwin/kubewithhelm/blob/master/Images/8.png)
 
 
 ```
@@ -161,7 +161,7 @@ spec:
     - hello.demo.com #dns you bought
 ```
 
-kubectl  apply -f \<filename>
+> kubectl  apply -f \<filename>
 
 [Verify this for ssl certificate](https://dev.to/csgeek/kubernetes-ssl-letsencrypt-bmf)
 
@@ -176,8 +176,5 @@ kubectl  apply -f \<filename>
 
 [Dotnet logging to docker logs](https://stackoverflow.com/questions/49167186/asp-net-core-net-core-console-app-logging-in-docker-container)
 
----
-
-[Sql DB connect with API](https://www.mssqltips.com/sqlservertip/6775/run-sql-server-on-kubernetes/)
 
 
