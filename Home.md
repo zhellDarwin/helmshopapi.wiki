@@ -11,12 +11,16 @@ Download the following template and change the image name to yours
 3. Template mentioned above
 
 #### Initial commands:
+```
+az login
+```
+```
+az account set --subscription <subscription id>
+```
 
-> az login
-
-> az account set --subscription \<subscription id>
-
-> az aks get-credentials --resource-group \<resource group name> --name \<kubernetes service name>
+```
+az aks get-credentials --resource-group <resource group name> --name <kubernetes service name>
+```
 
 Open the command prompt and do the above commands. Change the underlined area in the commands to your aks configuration.
 
@@ -24,20 +28,23 @@ Open the command prompt and do the above commands. Change the underlined area in
 
 #### Install the nginx chart to the kubectl, without this the nginx ingress will not function.
 
-> kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v0.35.0/deploy/static/provider/cloud/deploy.yaml
-
+```
+kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v0.35.0/deploy/static/provider/cloud/deploy.yaml
+```
 ![image](https://github.com/zhellDarwin/kubewithhelm/blob/master/Images/1.png)
 
-> helm repo add nginx-stable https://helm.nginx.com/stable
-
+```
+helm repo add nginx-stable https://helm.nginx.com/stable
+```
 ![image](https://github.com/zhellDarwin/kubewithhelm/blob/master/Images/2.png)
-
-> helm repo update
-
+```
+helm repo update
+```
 ![image](https://github.com/zhellDarwin/kubewithhelm/blob/master/Images/3.png)
 
-> helm install nginx-install-kube nginx-stable/nginx-ingress
-
+```
+helm install nginx-install-kube nginx-stable/nginx-ingress
+```
 ![image](https://github.com/zhellDarwin/kubewithhelm/blob/master/Images/4.png)
 
 I already installed it so it shows an error.
@@ -49,31 +56,37 @@ Do the following command.
 
 - Create Namespace:
 
-> kubectl create ns \<namespace name>
+```
+kubectl create ns <namespace name>
+```
 
-
-> helm install \<some name for your api> .  (dot is important)
-
+```
+helm install <some name for your api> .  (dot is important)
+```
 ![image](https://github.com/zhellDarwin/kubewithhelm/blob/master/Images/5.png)
 
 - If you want to create under your custom name space.
 
-> helm install \<some name for your api> . -n \<yourNameSpace>
-
+```
+helm install <some name for your api> . -n <yourNameSpace>
+```
 
 
 
 
 - To show the installed charts
 
-> helm ls 
-
+```
+helm ls 
+```
 ![image](https://github.com/zhellDarwin/kubewithhelm/blob/master/Images/6.png)
 
 
 - To get the ingress ip of the installed chart. 
 
-> kubectl get ingress 
+```
+kubectl get ingress 
+```
 
 Or go to the `services and ingress` in your kubernetes service and find your `external ip`.
 
@@ -87,12 +100,16 @@ Or go to the `services and ingress` in your kubernetes service and find your `ex
 
 **Installing the cert-manager:**
 
-> helm repo add jetstack https://charts.jetstack.io
+```
+helm repo add jetstack https://charts.jetstack.io
+```
+```
+helm repo update
+```
 
->helm repo update
-
-> helm install  cert-manager jetstack/cert-manager   --namespace cert-manager \
-  --create-namespace   --version v1.3.1   --set installCRDs=true
+```
+helm install  cert-manager jetstack/cert-manager   --namespace cert-manager --create-namespace   --version v1.3.1   --set installCRDs=true
+```
 
 ![image](https://github.com/zhellDarwin/kubewithhelm/blob/master/Images/8.png)
 
@@ -161,7 +178,9 @@ spec:
     - hello.demo.com #dns you bought
 ```
 
-> kubectl  apply -f \<filename>
+```
+kubectl  apply -f <filename>
+```
 
 [Verify this for ssl certificate](https://dev.to/csgeek/kubernetes-ssl-letsencrypt-bmf)
 
